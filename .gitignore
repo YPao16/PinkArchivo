@@ -1,0 +1,21 @@
+# Dependencias
+node_modules/
+
+# Variables de entorno
+.env
+.env.*
+!.env.example
+
+# Documentos almacenados
+backend/archivos/
+*.pdf
+
+# Archivos generados
+dist/
+build/
+
+# Registros
+*.log
+
+# Archivos del editor
+.vscode/
