@@ -1,5 +1,7 @@
 
-const URL_API = 'http://localhost:3000/api';
+const URL_API = import.meta.env.DEV
+    ? 'http://localhost:3000/api'
+    : 'https://pinkarchivo.onrender.com/api';
 
 export async function solicitud(
     direccion,

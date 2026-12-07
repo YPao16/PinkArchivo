@@ -1,7 +1,9 @@
+
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
-// https://vite.dev/config/
+// Configuracion para GitHub Pages
 export default defineConfig({
-  plugins: [react()],
+    plugins: [react()],
+    base: '/PinkArchivo/',
 })
