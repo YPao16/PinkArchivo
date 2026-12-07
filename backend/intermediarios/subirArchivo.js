@@ -1,36 +1,11 @@
 
 const multer = require('multer');
 const ruta = require('path');
-const crypto = require('crypto');
-const fs = require('fs');
 
-// Ubicacion de la carpeta de archivos
-const carpetaArchivos = ruta.join(
-    __dirname, '../archivos'
-);
+// Almacenamiento temporal en memoria
+const almacenamiento = multer.memoryStorage();
 
-// Crear la carpeta si no existe
-fs.mkdirSync(carpetaArchivos, {
-    recursive: true
-});
-
-// Configurar el almacenamiento
-const almacenamiento = multer.diskStorage({
-
-    destination: (req, archivo, callback) => {
-        callback(null, carpetaArchivos);
-    },
-
-    filename: (req, archivo, callback) => {
-        const nombreUnico =
-            crypto.randomUUID() + '.pdf';
-
-        callback(null, nombreUnico);
-    }
-
-});
-
-// Aceptar solamente archivos con formato PDF declarado
+// Aceptar solamente archivos PDF
 const filtrarArchivo = (req, archivo, callback) => {
 
     const extension = ruta.extname(

@@ -1,4 +1,3 @@
-
 const mongoose = require('mongoose');
 
 const esquemaDocumento = new mongoose.Schema({
@@ -36,6 +35,11 @@ const esquemaDocumento = new mongoose.Schema({
     nombreArchivo: {
         type: String,
         required: true
+    },
+
+    archivoId: {
+        type: mongoose.Schema.Types.ObjectId,
+        default: null
     },
 
     tamano: {
